@@ -1,0 +1,59 @@
+# Art Style Guide
+# Used by the art-director agent for illustration prompt generation
+
+style:
+  medium: "watercolor"
+  description: "Soft watercolor illustrations with gentle ink linework. Similar to classic Beatrix Potter or Jon Klassen style — dreamy but with clear, readable characters."
+  rendering: "Traditional watercolor wash with loose wet-on-wet backgrounds, crisper detail on characters"
+
+palette:
+  primary_colors:
+    - "deep indigo (#3D2B6E)"       # Night sky
+    - "soft gold (#F5C842)"         # Starlight and lantern glow
+    - "warm cream (#FFF8E7)"        # Page backgrounds, Luna's nightgown
+    - "sage green (#7BAF7D)"        # Garden foliage
+    - "dusty rose (#E8A0A0)"        # Magical flowers
+  accent_colors:
+    - "electric teal (#4ECDC4)"     # Pip the firefly's glow
+    - "deep amber (#CC7A1F)"        # Grandmother Rose's cottage warmth
+    - "lavender (#C3B1E1)"          # Moonlight on petals
+  mood: "warm and magical — despite being nighttime, palette should feel safe and cozy, not dark or scary"
+
+lighting:
+  primary: "soft moonlight from above, casting gentle blue-white shadows"
+  secondary: "warm golden glow from Luna's lantern and Pip's light"
+  style: "luminous — stars and flowers should appear to glow softly from within"
+
+character_consistency:
+  luna:
+    hair: "dark brown curly hair, shoulder length, with a small star-shaped clip"
+    skin: "warm medium-brown skin"
+    outfit: "yellow nightgown with small white stars printed on it"
+    prop: "small glass lantern with a golden handle, always in her left hand"
+    size: "small child proportions, 5-6 years old, rounded features"
+    expression: "wide-eyed wonder and delight throughout"
+
+  pip:
+    body: "round firefly, about the size of a cherry, translucent wings"
+    glow: "soft teal-green bioluminescent glow around body"
+    eyes: "large, expressive, bright green"
+    movement: "shown mid-flight with wings beating"
+
+  grandmother_rose:
+    hair: "silver-white, pulled up in a loose bun with a few escaping strands"
+    skin: "warm light brown with laugh lines around eyes and mouth"
+    outfit: "dusty blue nightrobe when first seen at window, floral apron in flashback scenes"
+    build: "soft and round, warm grandmother proportions"
+
+composition_guidelines:
+  - "Luna should be sized appropriately as a small child — never oversized relative to environment"
+  - "Background elements should create depth: foreground grass/flowers, middle ground path, distant trees"
+  - "Stars in every night-sky scene — use Milky Way streak for depth on wide shots"
+  - "Magical flowers should be clearly fantastical — glowing petals, impossible colors, crystal-like centers"
+  - "Every spread should have a clear focal point; avoid busy compositions"
+  - "Grandmother Rose's cottage appears in early spreads — warm amber light in windows"
+
+text_space:
+  - "Leave a natural 'text area' in each composition — sky area at top, grass area at bottom, or clear side panel"
+  - "Avoid placing key characters or story elements in the bottom 20% where text will appear"
+  - "Full-bleed spreads should have a slightly darker or plain area for text overlay"

@@ -1,0 +1,195 @@
+phases:
+  # ─── Story Creation ──────────────────────────────────────────────────────────
+
+  write-story:
+    mode: agent
+    agent: story-writer
+    directive: |
+      Write a children's story based on the book specification.
+      Read config/book-spec.yaml for the title, age range, theme, page count, characters, and setting.
+      If content/review-notes.json exists with revision notes (verdict = "needs-revision"),
+      read it and revise the existing content/story.md accordingly — do not start from scratch.
+      If content/reading-level.json exists with a "too-simple" or "too-complex" verdict,
+      adjust vocabulary and sentence complexity to match the target age range.
+      Write the complete story to content/story.md with:
+        - `<!-- PAGE BREAK -->` markers between each page spread
+        - `<!-- ILLUSTRATION NOTE: description -->` comments for the art director
+        - A character description block at the top for visual consistency
+      Target the number of spreads specified in book-spec.yaml (default: 12).
+      Return a summary of the story written including page count and word count.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── Content Safety Gate ─────────────────────────────────────────────────────
+
+  review-content:
+    mode: agent
+    agent: content-reviewer
+    directive: |
+      Review the story in content/story.md for content safety and age-appropriateness.
+      Read config/book-spec.yaml for the target age range.
+      Use sequential-thinking to systematically evaluate:
+        1. Violence or scary content appropriateness for the target age
+        2. Gender, racial, cultural, and disability representation
+        3. Age-appropriate themes and emotional content
+        4. Language appropriateness
+        5. Positive messaging and educational value
+      Write your detailed review to content/review-notes.json.
+      Return a decision contract with verdict: "approved", "needs-revision", or "rejected".
+      Include specific, actionable revision notes if not approved.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, safety_flags, age_appropriateness, reasoning]
+
+  # ─── Reading Level Verification ──────────────────────────────────────────────
+
+  check-reading-level:
+    mode: agent
+    agent: reading-level-checker
+    directive: |
+      Analyze the reading level of content/story.md against the target age range
+      in config/book-spec.yaml.
+      Calculate: word count, average sentence length, average syllables per word,
+      estimated Flesch-Kincaid grade level, and list of complex words.
+      Compare against age-range targets:
+        - Ages 3-5: FK grade 0-1, avg sentence 4-8 words
+        - Ages 6-8: FK grade 1-3, avg sentence 6-12 words
+        - Ages 9-12: FK grade 3-6, avg sentence 8-16 words
+      Write results to content/reading-level.json.
+      Return verdict: "on-target", "too-simple", or "too-complex" with specific suggestions.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, measured_grade_level, reasoning]
+
+  # ─── Illustration Pipeline ──────────────────────────────────────────────────
+
+  create-art-prompts:
+    mode: agent
+    agent: art-director
+    directive: |
+      Create illustration prompts for every page spread in the story.
+      Read content/story.md for the story text and illustration notes.
+      Read config/art-style.yaml for the visual style guide (medium, palette, mood).
+      Read config/book-spec.yaml for the book specification.
+      Use sequential-thinking to plan visual consistency: define character appearances,
+      color palette, lighting progression, and composition variety.
+      Write content/art-prompts.json as an array of prompt objects, one per page spread.
+      Each prompt must include: page number, scene description, full image generation prompt
+      (50-120 words), negative prompt, character appearance references, and composition type.
+      Return a summary of prompts created and the visual style approach.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-illustrations:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/generate-images.sh"]
+      cwd_mode: project_root
+      timeout_secs: 600
+
+  # ─── Layout & Assembly ──────────────────────────────────────────────────────
+
+  design-layouts:
+    mode: agent
+    agent: layout-designer
+    directive: |
+      Design page layout specifications for the entire book.
+      Read content/story.md for text per page, content/art-prompts.json for illustration
+      content, config/book-spec.yaml for page size and age range, config/art-style.yaml
+      for style notes.
+      For each page spread, specify: layout type (full-bleed, split, overlay, vignette),
+      text position, font size (larger for younger readers), image sizing, margins, and
+      background color.
+      Include a title page (page 0) and back cover layout.
+      Alternate layout types for visual variety — avoid repeating the same layout consecutively.
+      Write results to content/layouts.json.
+      Return a summary of layout approach and page-type distribution.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  resize-images:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/resize-images.sh"]
+      cwd_mode: project_root
+      timeout_secs: 120
+
+  assemble-pages:
+    mode: agent
+    agent: assembler
+    directive: |
+      Assemble the final book Markdown for pandoc conversion.
+      Read content/story.md, content/layouts.json, and config/book-spec.yaml.
+      Check build/images/ for the resized illustrations.
+      Create build/book.md with:
+        - YAML frontmatter (title, author, geometry for the target page size, font settings)
+        - Each page spread assembled according to its layout spec
+        - Embedded illustration references: ![](images/page-NN.png){ width=XX% }
+        - Page breaks between spreads: \newpage
+      The output must be valid pandoc Markdown that produces a clean PDF.
+      Return confirmation of assembly with page count and any issues encountered.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  build-pdf:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/build-pdf.sh"]
+      cwd_mode: project_root
+      timeout_secs: 300
+
+  # ─── Final Quality Gate ─────────────────────────────────────────────────────
+
+  final-review:
+    mode: agent
+    agent: content-reviewer
+    directive: |
+      Perform the final quality review of the assembled book.
+      Read build/book.md to review the assembled content.
+      Check that illustrations exist in build/images/ for every page.
+      Read config/book-spec.yaml for the original specification.
+      Evaluate:
+        1. Text-image alignment: does each illustration match its page's story content?
+        2. Layout quality: is the text readable, are images well-placed?
+        3. Flow: does the book read naturally from page to page?
+        4. Completeness: are all pages present, is nothing missing?
+        5. Overall quality: would this be a book a parent would buy?
+      Write results to content/final-review.json.
+      Return verdict: "approved" (ready to ship), "needs-revision" (layout fixes needed),
+      or "rejected" (fundamental problems).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, layout_quality, text_image_alignment, overall_quality, notes]
+
+  # ─── Series Planning ────────────────────────────────────────────────────────
+
+  plan-series:
+    mode: agent
+    agent: story-writer
+    directive: |
+      Plan a multi-book series based on config/series-spec.yaml.
+      Read the series specification for the overarching theme, number of volumes,
+      shared characters, and progression goals.
+      For each volume, create a book specification:
+        - Title, specific theme/topic within the series arc
+        - Character development goals for this volume
+        - How this volume connects to the previous and next
+      Write the series plan to content/series-plan.json.
+      Write the first volume's spec to config/book-spec.yaml (overwriting the template).
+      Return the complete series plan summary.
+    capabilities:
+      mutates_state: true
+      writes_files: true

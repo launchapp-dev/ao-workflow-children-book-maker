@@ -1,0 +1,83 @@
+default_workflow_ref: create-book
+
+workflows:
+  - id: create-book
+    name: "Create Children's Book"
+    description: "Full production pipeline — writes an age-appropriate story, reviews for content safety, verifies reading level, generates illustrations, designs layouts, and assembles a PDF book."
+    phases:
+      - write-story
+      - review-content:
+          on_verdict:
+            approved:
+              target: check-reading-level
+            needs-revision:
+              target: write-story
+          max_rework_attempts: 3
+      - check-reading-level:
+          on_verdict:
+            on-target:
+              target: create-art-prompts
+            too-simple:
+              target: write-story
+            too-complex:
+              target: write-story
+          max_rework_attempts: 2
+      - create-art-prompts
+      - generate-illustrations
+      - design-layouts
+      - resize-images
+      - assemble-pages
+      - build-pdf
+      - final-review:
+          on_verdict:
+            needs-revision:
+              target: design-layouts
+          max_rework_attempts: 2
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: batch-series
+    name: "Create Book Series"
+    description: "Plans and produces a multi-book series with consistent characters and progressive themes. Runs series planning then the full create-book pipeline per volume."
+    phases:
+      - plan-series
+      - write-story
+      - review-content:
+          on_verdict:
+            approved:
+              target: check-reading-level
+            needs-revision:
+              target: write-story
+          max_rework_attempts: 3
+      - check-reading-level:
+          on_verdict:
+            on-target:
+              target: create-art-prompts
+            too-simple:
+              target: write-story
+            too-complex:
+              target: write-story
+          max_rework_attempts: 2
+      - create-art-prompts
+      - generate-illustrations
+      - design-layouts
+      - resize-images
+      - assemble-pages
+      - build-pdf
+      - final-review:
+          on_verdict:
+            needs-revision:
+              target: design-layouts
+          max_rework_attempts: 2
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true

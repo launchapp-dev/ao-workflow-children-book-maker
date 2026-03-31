@@ -1,0 +1,54 @@
+# Book Specification
+# Edit this file before running `ao workflow run create-book`
+
+title: "Luna and the Starlight Garden"
+subtitle: "A story about curiosity and the magic of night"
+author: "AI Story Studio"
+
+# Target audience
+age_range: "4-6"
+grade_level: "Kindergarten - 1st Grade"
+
+# Story structure
+page_count: 12         # Number of page spreads (not counting title/back cover)
+word_count_target: 400 # Approximate total words
+
+# Story brief
+theme: "curiosity and wonder"
+setting: "a magical garden that blooms only under starlight"
+moral: "Following your curiosity leads to beautiful discoveries"
+
+# Characters
+characters:
+  - name: "Luna"
+    role: "protagonist"
+    description: "A curious 5-year-old girl with dark curly hair and bright brown eyes. Wears a yellow nightgown with star patterns. Always carries a small lantern."
+    arc: "Learns to trust her curiosity and embrace the wonder of the night"
+
+  - name: "Pip"
+    role: "companion"
+    description: "A small glowing firefly with big green eyes and tiny round wings. Very excitable and helpful."
+    arc: "Guides Luna through the garden, showing her each magical flower"
+
+  - name: "Grandmother Rose"
+    role: "mentor"
+    description: "Luna's warm, kind grandmother with silver hair in a bun, wearing a floral apron. Lives in a cottage at the edge of the garden."
+    arc: "Encourages Luna's curiosity and shares the legend of the starlight garden"
+
+# Key story beats (optional — remove for full creative freedom)
+story_beats:
+  - "Luna wakes up at night and sees a mysterious glow from the garden"
+  - "Grandmother Rose tells her the legend of the starlight flowers"
+  - "Luna follows Pip into the garden and discovers each magical bloom"
+  - "The flowers only open when a child believes in something wonderful"
+  - "Luna makes a wish and the whole garden lights up"
+  - "Luna returns to bed knowing magic is real if you look for it"
+
+# Page size and format
+page_size: "8.5x8.5"   # inches, square format standard for picture books
+orientation: "landscape"
+
+# Publishing metadata
+series: null            # Set to series name if part of a series
+volume: null            # Set to volume number if part of a series
+isbn: null

@@ -1,0 +1,63 @@
+# Series Specification
+# Used by the batch-series workflow to plan a multi-book series
+
+series_title: "Luna's Wonder Garden"
+series_tagline: "One curious girl. One magical garden. Endless wonder."
+target_age_range: "4-6"
+volumes: 4
+
+# Series concept
+concept: |
+  Luna returns to her grandmother's magical garden across four seasons, each time discovering a
+  different kind of magic hidden in nature. Each book is self-contained but builds on the characters
+  and Luna's growing confidence to explore.
+
+# Shared universe elements
+shared_elements:
+  returning_characters:
+    - luna         # Main protagonist in all books
+    - pip          # Companion firefly (seasonal variations: glows different colors per season)
+    - grandmother_rose  # Appears in flashback/framing story in each book
+  setting: "Grandmother Rose's cottage and the magical garden — seasons change"
+  recurring_themes:
+    - "curiosity and discovery"
+    - "nature's hidden wonders"
+    - "the bond between generations"
+
+# Volume plan
+volumes_outline:
+  - volume: 1
+    title: "Luna and the Starlight Garden"
+    season: "summer"
+    theme: "wonder and curiosity"
+    magic: "flowers that bloom only under starlight"
+    character_goal: "Luna learns to trust her own curiosity"
+
+  - volume: 2
+    title: "Luna and the Frost Flowers"
+    season: "winter"
+    theme: "warmth and friendship"
+    magic: "ice crystals that form into tiny fairy-tale worlds"
+    character_goal: "Luna learns that sharing wonder with others multiplies it"
+    new_character: "A shy robin named Ember who has never seen winter magic before"
+
+  - volume: 3
+    title: "Luna and the Rain Song"
+    season: "spring"
+    theme: "patience and growth"
+    magic: "raindrops that play music when they hit different flowers"
+    character_goal: "Luna learns that some beautiful things take time to appear"
+
+  - volume: 4
+    title: "Luna and the Harvest Moon"
+    season: "autumn"
+    theme: "change and letting go"
+    magic: "leaves that carry memories when they fall"
+    character_goal: "Luna learns that endings are also beginnings"
+    series_callback: "References all three previous books; Grandmother Rose reveals she was once like Luna"
+
+# Series arc note
+series_arc: |
+  Across four books, Luna grows from a child who is curious but slightly nervous about the unknown
+  (book 1) to one who actively seeks wonder and helps others find it (book 4). Pip evolves from
+  guide to true friend and equal. Grandmother Rose is revealed to have her own childhood wonder story.
